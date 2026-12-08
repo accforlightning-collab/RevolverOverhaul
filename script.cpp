@@ -41,8 +41,11 @@ void UpdateRevolvers() {
     // 1. 2-shot chest kill at ANY distance (3.8x overcomes long-range dropoff)
     if (mainIsRev || offIsRev) {
         PLAYER::SET_PLAYER_WEAPON_DAMAGE_MODIFIER(PLAYER::PLAYER_ID(), 3.8f);
-        WEAPON::_SET_WEAPON_DAMAGE_MODIFIER(mainWep, 3.8f);
-        if (offIsRev) WEAPON::_SET_WEAPON_DAMAGE_MODIFIER(offhandWep, 3.8f);
+        // Native hash for _SET_WEAPON_DAMAGE_MODIFIER
+        invoke<Void>(0xD04AD186CE8BB129, mainWep, 3.8f);
+        if (offIsRev) {
+            invoke<Void>(0xD04AD186CE8BB129, offhandWep, 3.8f);
+        }
     } else {
         PLAYER::SET_PLAYER_WEAPON_DAMAGE_MODIFIER(PLAYER::PLAYER_ID(), 1.0f);
     }
@@ -56,9 +59,9 @@ void UpdateRevolvers() {
         float vanillaSeconds = clipSize * 1.65f;
         float speedMult = vanillaSeconds / targetSeconds;
 
-        // Scale active reload animation speed on the player ped
-        ENTITY::SET_ENTITY_ANIM_SPEED(playerPed, "mech_weapons_dual@generic@reload", "reload_loop", speedMult);
-        ENTITY::SET_ENTITY_ANIM_SPEED(playerPed, "mech_weapons_dual@revolver@lemat@reload", "reload_loop", speedMult);
+        // Native hash for SET_ENTITY_ANIM_SPEED
+        invoke<Void>(0x11CDABDC7783B2BC, playerPed, "mech_weapons_dual@generic@reload", "reload_loop", speedMult);
+        invoke<Void>(0x11CDABDC7783B2BC, playerPed, "mech_weapons_dual@revolver@lemat@reload", "reload_loop", speedMult);
     }
 }
 
